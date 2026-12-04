@@ -9,7 +9,7 @@
    (w + fmt + s), which is what gated CDNs like TikTok need. */
 
 const RESOLVER_BASE =
-  process.env.RESOLVER_BASE_URL || "http://141.145.150.182:8080";
+  process.env.RESOLVER_BASE_URL || "https://alpha-resolver.duckdns.org";
 
 const hits = new Map();
 function rateOk(ip) {
