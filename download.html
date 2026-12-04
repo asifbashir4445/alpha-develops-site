@@ -305,7 +305,7 @@
       if (bpath) {
         bhref = "/api/download" + bpath.slice("/download".length) + "&n=" + encodeURIComponent(bname);
       }
-      var blabel = (best.height ? best.height + "p" : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "");
+      var blabel = (best.height ? best.height + "p" : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "") + ((!best.acodec || best.acodec === "none") ? " · no sound" : "");
       html += '<div style="margin-top:22px"><a class="btn btn-apk" style="width:100%;justify-content:center" href="' + esc(bhref) + '">Download Best — ' + esc(blabel) + '</a></div>';
     }
     bestPerHeight(prog).forEach(function (f) {
@@ -319,7 +319,12 @@
     }
     var audio = d.audio || audOnly.sort(function (a, b) { return (b.abr || 0) - (a.abr || 0); })[0];
     if (audio) {
-      rows += rowHTML(audio, "Audio", "MP3 / audio" + (audio.abr ? " · " + Math.round(audio.abr) + " kbps" : ""), false, false);
+      // Honest label: say MP3 only when the file really is MP3, else name
+      // the real format (M4A, Opus, ...). The resolver returns a true MP3
+      // once its audio conversion lands; until then we do not claim it.
+      var aext = String(audio.ext || "").toLowerCase();
+      var atag = aext === "mp3" ? "MP3" : (aext ? aext.toUpperCase() + " audio" : "Audio");
+      rows += rowHTML(audio, "Audio", atag + (audio.abr ? " · " + Math.round(audio.abr) + " kbps" : ""), false, false);
     }
     if (!rows) {
       rows = '<div class="dl-error">No downloadable file was found for this link. It may be private, or the platform may be asking to sign in. Try the Alpha Pulse app — it tries more ways in.</div>';
@@ -330,8 +335,11 @@
   }
 
   function showError(msg) {
-    card.innerHTML = '<div class="dl-error">' + esc(msg) + "</div>";
+    card.innerHTML = '<div class="dl-error">' + esc(msg) + "</div>" +
+      '<div style="margin-top:16px"><button class="btn btn-apk" type="button" id="dl-retry">Try again</button></div>';
     resultBox.hidden = false;
+    var retry = document.getElementById("dl-retry");
+    if (retry) retry.addEventListener("click", function () { form.requestSubmit(); });
   }
 
   // The file takes a few seconds to fetch before the browser starts
@@ -361,10 +369,13 @@
     go.textContent = "Reading…";
     resultBox.hidden = false;
     card.innerHTML = '<div class="dl-loading"><span class="spin"></span> Reading the video…</div>';
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 30000);
     fetch("/api/resolve", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url: url }),
+      signal: ctrl.signal,
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (o) {
@@ -374,10 +385,15 @@
         }
         render(o.d);
       })
-      .catch(function () {
-        showError("The downloader could not be reached. Check your connection and try again.");
+      .catch(function (err) {
+        if (err && err.name === "AbortError") {
+          showError("The video took too long to read — the reader may be busy. Wait a moment and try again.");
+        } else {
+          showError("The downloader could not be reached. Check your connection and try again.");
+        }
       })
       .finally(function () {
+        clearTimeout(timer);
         go.disabled = false;
         go.textContent = "Get video";
       });
