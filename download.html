@@ -236,12 +236,12 @@
     return t + "." + (ext || "mp4");
   }
   function stdHeight(h) {
-    var buckets = [2160, 1440, 1080, 720, 480, 360, 240, 144];
-    for (var i = 0; i < buckets.length; i++) if (h >= buckets[i] - 40) return buckets[i];
+    var buckets = [2160, 1440, 1080, 720, 480, 360];
+    for (var i = 0; i < buckets.length; i++) if (h >= buckets[i]) return buckets[i];
     return h;
   }
 
-  function rowHTML(f, label, tag, tagMuted, best) {
+  function qLabel(h) { if (!h) return ""; var s = stdHeight(h); var n = {2160: "4K", 1440: "QHD", 1080: "Full HD", 720: "HD", 480: "SD"}; return n[s] ? n[s] + " · " + s + "p" : s + "p"; } function rowHTML(f, label, tag, tagMuted, best) {
     var size = fmtSize(f.filesize);
     var name = fileName(card._title, f.ext);
     // Direct CDN first for true progressive formats (one real file with both
@@ -290,7 +290,7 @@
         var cur = byH[k];
         if (!cur || (f.ext === "mp4" && cur.ext !== "mp4") || ((f.filesize || 0) > (cur.filesize || 0) && f.ext === cur.ext)) byH[k] = f;
       });
-      return Object.keys(byH).map(Number).sort(function (a, b) { return b - a; }).map(function (k) { return byH[k]; });
+      return Object.keys(byH).map(Number).sort(function (a, b) { return b - a; }).filter(function (k, i, a) { return k >= 360 || (i === 0 && a[0] < 360); }).map(function (k) { return byH[k]; });
     }
 
     var rows = "";
@@ -305,15 +305,15 @@
       if (bpath && !(best.vcodec && best.vcodec !== "none" && best.acodec && best.acodec !== "none" && !best.merged && (best.format_id || "").indexOf("+") === -1)) {
         bhref = "/api/download" + bpath.slice("/download".length) + "&n=" + encodeURIComponent(bname);
       }
-      var blabel = (best.height ? best.height + "p" : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "") + ((!best.acodec || best.acodec === "none") ? " · no sound" : "");
+      var blabel = (best.height ? qLabel(best.height) : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "") + ((!best.acodec || best.acodec === "none") ? " · no sound" : "");
       html += '<div style="margin-top:22px"><a class="btn btn-apk" style="width:100%;justify-content:center" href="' + esc(bhref) + '">Download Best — ' + esc(blabel) + '</a></div>';
     }
     bestPerHeight(prog).forEach(function (f) {
-      rows += rowHTML(f, (f.height || "") + "p", "with sound", false, f.format_id === bestId);
+      rows += rowHTML(f, qLabel(f.height), "with sound", false, f.format_id === bestId);
     });
     if (!prog.length) {
       bestPerHeight(vidOnly).forEach(function (f) {
-        rows += rowHTML(f, (f.height || "") + "p", "video only", true, false);
+        rows += rowHTML(f, qLabel(f.height), "video only", true, false);
       });
       if (vidOnly.length) rows += '<p style="color:var(--ink-dim);font-size:.9rem;margin-top:4px">These are picture-only files. For sound mixed in, use the Alpha Pulse app — it joins the sound for you.</p>';
     }
