@@ -8,7 +8,7 @@ export const maxDuration = 60;
    resolver's /resolve endpoint. */
 
 const RESOLVER_BASE =
-  process.env.RESOLVER_BASE_URL || "http://141.145.150.182:8080";
+  process.env.RESOLVER_BASE_URL || "https://alpha-resolver.duckdns.org";
 const TOKEN = process.env.ALPHA_RESOLVER_TOKEN || "";
 
 // Tiny in-memory per-IP rate limit: 10 resolves / minute / IP.
