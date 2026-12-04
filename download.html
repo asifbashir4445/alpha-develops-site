@@ -241,16 +241,16 @@
     return h;
   }
 
-  function qLabel(h) { if (!h) return ""; var s = stdHeight(h); var n = {2160: "4K", 1440: "QHD", 1080: "Full HD", 720: "HD", 480: "SD"}; return n[s] ? n[s] + " · " + s + "p" : s + "p"; } function rowHTML(f, label, tag, tagMuted, best) {
+  function qLabel(h) { if (!h) return ""; var s = stdHeight(h); var n = {2160: "4K", 1440: "QHD", 1080: "Full HD", 720: "HD", 480: "SD"}; return n[s] ? n[s] + " · " + s + "p" : s + "p"; } function needsRelay(f) { return !!f.merged || (f.format_id || "").indexOf("+") !== -1 || f.format_id === "mp3" || /\.m3u8($|\?)/i.test(f.url || "") || /\.mpd($|\?)/i.test(f.url || ""); } function rowHTML(f, label, tag, tagMuted, best) {
     var size = fmtSize(f.filesize);
     var name = fileName(card._title, f.ext);
-    // Direct CDN first for true progressive formats (one real file with both
-    // video and audio): the bytes ride the platform's own CDN, not our relay.
-    // Merged formats and audio-only rows still use the resolver relay (via
-    // our proxy), which gated CDNs like TikTok need. Falls back to the relay.
+    // Direct CDN first for every real single file: the bytes ride the
+    // platform's own CDN, not our relay. Only merged files, the MP3
+    // conversion and playlists (m3u8/mpd) use the resolver relay —
+    // their link is not the finished file. Falls back to the relay.
     var href = f.url;
     var path = f.web_download_path || f.relay_path;
-    if (path && !(f.vcodec && f.vcodec !== "none" && f.acodec && f.acodec !== "none" && !f.merged && (f.format_id || "").indexOf("+") === -1)) {
+    if (path && needsRelay(f)) {
       href = "/api/download" + path.slice("/download".length) + "&n=" + encodeURIComponent(name);
     }
     return '<div class="q-row' + (best ? " best" : "") + '">' +
@@ -302,7 +302,7 @@
       var bname = fileName(d.title, best.ext);
       var bhref = best.url;
       var bpath = best.web_download_path || best.relay_path;
-      if (bpath && !(best.vcodec && best.vcodec !== "none" && best.acodec && best.acodec !== "none" && !best.merged && (best.format_id || "").indexOf("+") === -1)) {
+      if (bpath && needsRelay(best)) {
         bhref = "/api/download" + bpath.slice("/download".length) + "&n=" + encodeURIComponent(bname);
       }
       var blabel = (best.height ? qLabel(best.height) : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "") + ((!best.acodec || best.acodec === "none") ? " · no sound" : "");
