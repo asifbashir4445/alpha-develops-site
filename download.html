@@ -244,13 +244,13 @@
   function rowHTML(f, label, tag, tagMuted, best) {
     var size = fmtSize(f.filesize);
     var name = fileName(card._title, f.ext);
-    // Downloads go through the resolver relay (via our proxy): the relay
-    // fetches the exact format with yt-dlp (web_download_path), which is
-    // what gated CDNs like TikTok need — a plain fetch from a datacenter
-    // gets refused. Falls back to the plain relay, then the direct link.
+    // Direct CDN first for true progressive formats (one real file with both
+    // video and audio): the bytes ride the platform's own CDN, not our relay.
+    // Merged formats and audio-only rows still use the resolver relay (via
+    // our proxy), which gated CDNs like TikTok need. Falls back to the relay.
     var href = f.url;
     var path = f.web_download_path || f.relay_path;
-    if (path) {
+    if (path && !(f.vcodec && f.vcodec !== "none" && f.acodec && f.acodec !== "none" && !f.merged && (f.format_id || "").indexOf("+") === -1)) {
       href = "/api/download" + path.slice("/download".length) + "&n=" + encodeURIComponent(name);
     }
     return '<div class="q-row' + (best ? " best" : "") + '">' +
@@ -302,7 +302,7 @@
       var bname = fileName(d.title, best.ext);
       var bhref = best.url;
       var bpath = best.web_download_path || best.relay_path;
-      if (bpath) {
+      if (bpath && !(best.vcodec && best.vcodec !== "none" && best.acodec && best.acodec !== "none" && !best.merged && (best.format_id || "").indexOf("+") === -1)) {
         bhref = "/api/download" + bpath.slice("/download".length) + "&n=" + encodeURIComponent(bname);
       }
       var blabel = (best.height ? best.height + "p" : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "") + ((!best.acodec || best.acodec === "none") ? " · no sound" : "");
