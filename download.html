@@ -4,7 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Download Online — Alpha Pulse · Alpha Develops</title>
-<meta name="description" content="Alpha Pulse on the web — paste a video link, see every quality, download it. YouTube, Facebook, Instagram, TikTok and more. No signup, no install.">
+<meta name="description" content="Alpha Pulse on the web — paste a video link, see the qualities we can actually fetch, download one. YouTube, Facebook, Instagram, TikTok and more. No signup, no install.">
+<meta name="theme-color" content="#05070f">
+<link rel="canonical" href="https://alphadevelops.vercel.app/download.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alpha Develops">
+<meta property="og:title" content="Download Online — Alpha Pulse · Alpha Develops">
+<meta property="og:description" content="Paste a public video link and download the qualities offered as one file with sound. No signup.">
+<meta property="og:url" content="https://alphadevelops.vercel.app/download.html">
+<meta property="og:image" content="https://alphadevelops.vercel.app/alpha-pulse-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Download Online — Alpha Pulse · Alpha Develops">
+<meta name="twitter:description" content="Paste a public video link and download the qualities offered as one file with sound. No signup.">
+<meta name="twitter:image" content="https://alphadevelops.vercel.app/alpha-pulse-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +28,6 @@
   .dl-hero .lede{margin:0 auto}
   .paste-box{max-width:720px;margin:34px auto 0;display:flex;gap:10px;background:var(--glass-strong);border:1px solid var(--stroke);border-radius:999px;padding:8px 8px 8px 22px;backdrop-filter:blur(14px);box-shadow:var(--shadow-lg)}
   .paste-box input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:1rem}
-  .paste-box input:focus-visible{outline:2px solid var(--heart);outline-offset:3px}
   .paste-box input::placeholder{color:var(--ink-faint)}
   .paste-box .btn{flex:none;padding:13px 26px}
   @media (max-width:640px){.paste-box{flex-direction:column;border-radius:22px;padding:12px}.paste-box input{padding:10px 8px}.paste-box .btn{width:100%;justify-content:center}}
@@ -31,20 +42,20 @@
   .dl-meta{color:var(--ink-dim);font-size:.92rem}
   .dl-meta b{color:var(--ink)}
   .q-list{display:grid;gap:10px;margin-top:24px}
-  .q-row{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);border-radius:16px;padding:13px 16px}
+  .q-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);border-radius:16px;padding:13px 16px}
   .q-row.best{border-color:rgba(34,229,132,.55);background:rgba(34,229,132,.07)}
-  .q-label{font-family:var(--font-display);font-weight:700;font-size:1.05rem;min-width:86px}
-  .q-tag{font-size:.75rem;text-transform:uppercase;color:var(--heart);border:1px solid rgba(34,229,132,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .q-label{font-family:var(--font-display);font-weight:700;font-size:1.05rem}
+  .q-tag{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--heart);border:1px solid rgba(34,229,132,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
   .q-tag.muted{color:var(--ink-dim);border-color:var(--stroke)}
   .q-size{color:var(--ink-dim);font-size:.92rem;margin-left:auto;white-space:nowrap}
-  .q-dl{flex:none;text-decoration:none;font-weight:600;font-size:.92rem;color:#04160b;background:linear-gradient(120deg,var(--heart),var(--heart-deep));padding:9px 18px;border-radius:999px;white-space:nowrap}
-  .q-dl:hover{filter:brightness(1.07)}
+  .q-dl{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-weight:600;font-size:.92rem;color:#04160b;background:linear-gradient(120deg,var(--heart),var(--heart-deep));padding:12px 20px;border-radius:999px;white-space:nowrap}
+  @media (max-width:640px){.q-row{padding:12px}.q-size{margin-left:0}.q-dl{margin-left:auto}}
+  .q-dl:hover{transform:translateY(-2px)}
   .q-dl.ghosty{background:var(--glass);color:var(--ink);border:1px solid var(--stroke)}
   .dl-error{color:#ffb4a8;background:rgba(255,82,82,.09);border:1px solid rgba(255,82,82,.35);border-radius:14px;padding:14px 18px;margin-top:20px;font-size:.97rem}
   .dl-loading{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--ink-dim);padding:26px 0 6px}
   .dl-prep{color:#a8f0c6;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.35);border-radius:14px;padding:12px 16px;margin-top:16px;font-size:.95rem}
   .spin{width:22px;height:22px;border-radius:50%;border:3px solid rgba(34,229,132,.25);border-top-color:var(--heart);animation:spin 0.9s linear infinite;flex:none}
-  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
   @keyframes spin{to{transform:rotate(360deg)}}
   .dl-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   @media (max-width:820px){.dl-steps{grid-template-columns:1fr}}
@@ -101,12 +112,12 @@
         </div>
         <span class="eyebrow">Alpha Pulse · Download Online</span>
         <h1>Paste a link. <span class="heart-text">Get the video.</span></h1>
-        <p class="lede">YouTube, Facebook, Instagram, TikTok, Snapchat and more — see every quality the video offers and download the one you want. No signup, nothing to install.</p>
+        <p class="lede">YouTube, Facebook, Instagram, TikTok, Snapchat and more — see the qualities we can actually fetch with sound, and download the one you want. No signup, nothing to install.</p>
         <form class="paste-box" id="dl-form">
           <input id="dl-url" type="url" inputmode="url" placeholder="Paste a video link here…" autocomplete="off" spellcheck="false" aria-label="Video link">
           <button class="btn btn-apk" type="submit" id="dl-go">Get video</button>
         </form>
-        <p class="dl-note">Public videos only. The file comes straight from the platform's own servers — we never keep your video.</p>
+        <p class="dl-note">Public videos only. Some files come straight from the platform's servers; others pass through our server briefly on their way to you. Either way, we never keep your video.</p>
       </div>
     </div>
   </section>
@@ -130,8 +141,8 @@
       </div>
       <div class="dl-steps">
         <article class="dl-step glass reveal"><b>1</b><h3>Paste the link</h3><p>Copy any public video link — a YouTube video, an Instagram reel, a Facebook video, a TikTok — and paste it above.</p></article>
-        <article class="dl-step glass reveal reveal-d1"><b>2</b><h3>Pick a quality</h3><p>We show every quality the video offers, from 4K down to a light file, plus audio only. The best one is marked for you.</p></article>
-        <article class="dl-step glass reveal reveal-d2"><b>3</b><h3>Download</h3><p>Press Download on the quality you want. The file comes straight from the platform — save it where you like.</p></article>
+        <article class="dl-step glass reveal reveal-d1"><b>2</b><h3>Pick a quality</h3><p>We show the qualities we can actually fetch as one file with sound — usually up to HD, down to a light file — plus audio only. The best one we can fetch is marked for you.</p></article>
+        <article class="dl-step glass reveal reveal-d2"><b>3</b><h3>Download</h3><p>Press Download on the quality you want. Depending on the platform, the file comes straight from its servers or passes through ours briefly — save it where you like.</p></article>
       </div>
     </div>
   </section>
@@ -144,10 +155,10 @@
         <h2 id="dl-faq-title">Good to know</h2>
       </div>
       <div class="faq reveal">
-        <details><summary>Is it free?</summary><p>Yes — free, no signup and no limits for normal use. If you download on your phone every day, the Alpha Pulse Android app is the faster home for it, with a private vault and offline playback.</p></details>
-        <details><summary>Which sites work?</summary><p>YouTube (videos and Shorts), Facebook, Instagram (reels and videos), TikTok, Snapchat, X, Twitch, Dailymotion, SoundCloud and many more — the same reading engine as the app. A few platforms guard their doors with logins; where a wall stands, we tell you honestly instead of pretending.</p></details>
-        <details><summary>What quality can I download?</summary><p>MP4 video up to 4K where the platform offers it, and audio only where you just want the sound. Qualities marked "with sound" already have audio mixed in; "video only" ones are the picture track alone.</p></details>
-        <details><summary>Is it safe? Do you keep my videos?</summary><p>We ask for no personal information and we never keep your video — the file passes through our server to your browser and is gone the moment it arrives. Only public videos work.</p></details>
+        <details><summary>Is it free?</summary><p>Yes — free and no signup. Fair-use limits apply so one person cannot block everyone else; if it says busy, wait a minute and try again. If you download on your phone every day, the Alpha Pulse Android app is the faster home for it, with a private vault and offline playback.</p></details>
+        <details><summary>Which sites work?</summary><p>The proven ones: YouTube, TikTok, Facebook, X, Telegram, Instagram, Snapchat, Twitch, Dailymotion, SoundCloud, Vimeo, Pinterest, SnackVideo and Reddit. Other sites are experimental — paste the link and try; many work, but they are not promised. A few platforms guard their doors with logins; where a wall stands, we tell you honestly instead of pretending.</p></details>
+        <details><summary>What quality can I download?</summary><p>The qualities listed are the ones we can fetch as a single file with sound already mixed in — on many sites that means up to HD (720p). Some platforms keep their top qualities (for example YouTube 1080p and above) as separate picture and sound tracks; this web page does not join those yet, so they are not listed rather than silently substituted — the Alpha Pulse app handles more. Audio-only downloads come in the format the platform provides (often M4A or WebM audio), exactly as-is — they are not converted to MP3.</p></details>
+        <details><summary>Is it safe? Do you keep my videos?</summary><p>We ask for no personal information and we never keep your video. Depending on the platform, the file either comes straight from its servers to your browser, or passes through our server briefly on the way and is gone the moment it arrives. Only public videos work.</p></details>
         <details><summary>What if a link does not work?</summary><p>Some videos ask the platform to sign in first (YouTube does this for certain popular uploads). Try again in a little while, or open the same link in the Alpha Pulse app, which tries more ways in.</p></details>
       </div>
     </div>
@@ -158,10 +169,10 @@
     <div class="wrap">
       <div class="cta-band glass reveal">
         <h2 id="dl-app-title">Want it on your phone too?</h2>
-        <p>Alpha Pulse for Android does all of this and more — a private vault, offline playback, audio extraction in a heartbeat, and downloads that keep working in the background.</p>
+        <p>Alpha Pulse for Android does all of this and more — a private vault, offline playback, audio extraction in a heartbeat, and downloads that keep working in the background. (On Google Play it is in closed testing for now; the direct APK is open to everyone.)</p>
         <div class="btn-row">
-          <a class="btn btn-apk" href="https://github.com/asifbashir4445/alpha-develops-site/releases/latest/download/alpha-pulse.apk" download>Direct Download (APK) · <span data-apk-version>v1.1</span></a>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.alphadevelops.alphapulse" rel="noopener">Get it on Google Play</a>
+          <a class="btn btn-apk" href="https://github.com/asifbashir4445/alpha-develops-site/releases/latest/download/alpha-pulse.apk" download>Direct Download (APK) · <span data-apk-version>v1.6</span></a>
+          <a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.alphadevelops.alphapulse" rel="noopener">Join closed testing on Google Play</a>
           <a class="btn btn-ghost" href="alpha-pulse.html">About Alpha Pulse</a>
         </div>
       </div>
@@ -192,6 +203,7 @@
         <h3>Support</h3>
         <ul>
           <li><a href="mailto:asifbashir4445@gmail.com">asifbashir4445@gmail.com</a></li>
+          <li><a href="legal.html">Legal — Terms &amp; Privacy</a></li>
           <li><a href="https://asifbashir4445.github.io/Time-Burn-Privacy-Policy/" rel="noopener">Time Burn — Privacy Policy</a></li>
           <li><a href="https://asifbashir4445.github.io/alpha-downloader-privacy-policy/" rel="noopener">Alpha Pulse — Privacy Policy</a></li>
         </ul>
@@ -236,51 +248,40 @@
     return t + "." + (ext || "mp4");
   }
   function stdHeight(h) {
-    var buckets = [2160, 1440, 1080, 720, 480, 360];
-    for (var i = 0; i < buckets.length; i++) if (h >= buckets[i]) return buckets[i];
+    var buckets = [2160, 1440, 1080, 720, 480, 360, 240, 144];
+    for (var i = 0; i < buckets.length; i++) if (h >= buckets[i] - 40) return buckets[i];
     return h;
   }
+  // Honest quality label: bucket by the SHORT side when width is known
+  // (720x1280 portrait is 720p, not 1080p). Without width we cannot know
+  // the short side, so label by the exact height only.
+  function qBucket(f) {
+    if (f.width && f.height) return stdHeight(Math.min(f.width, f.height));
+    return f.height || 0;
+  }
+  function qLabel(f) {
+    if (f.width && f.height) return qBucket(f) + "p";
+    return f.height ? f.height + "p" : "Video";
+  }
+  function dims(f) {
+    return (f.width && f.height) ? f.width + "\u00d7" + f.height : "";
+  }
 
-  function qLabel(h) { if (!h) return ""; var s = stdHeight(h); var n = {2160: "4K", 1440: "QHD", 1080: "Full HD", 720: "HD", 480: "SD"}; return n[s] ? n[s] + " · " + s + "p" : s + "p"; }
-  // Some CDNs serve the file inline, so a direct link opens/plays in the
-  // browser instead of downloading (fbcdn 1080p/480p; TikTok CDN too).
-  // A cross-origin "download" attribute cannot fix that — only the
-  // resolver relay can, by streaming with Content-Disposition: attachment.
-  function inlineCDN(url) {
-    var host = "";
-    try { host = new URL(url).hostname.toLowerCase(); } catch (e) { return false; }
-    return /(^|\.)fbcdn\.net$/.test(host) || /(^|\.)cdninstagram\.com$/.test(host) ||
-      host.indexOf("tiktokcdn") !== -1;
-  }
-  function needsFetch(f) {
-    // The link is not the finished file: resolver must fetch/merge/convert.
-    return !!f.merged || (f.format_id || "").indexOf("+") !== -1 ||
-      f.format_id === "mp3" || /\.m3u8($|\?)/i.test(f.url || "") ||
-      /\.mpd($|\?)/i.test(f.url || "");
-  }
-  function needsRelay(f) { return needsFetch(f) || inlineCDN(f.url); }
-  function downloadHref(f, name) {
-    // Direct CDN first for a real single file that downloads as-is: the
-    // bytes ride the platform's own CDN, not our relay (speed). Anything
-    // else goes through the signed relay; a format that needs the relay
-    // but has no signed path gets NO row — never label a raw CDN link
-    // "Download" when it would only open in the browser.
-    if (!needsRelay(f)) return f.url;
-    var path = needsFetch(f)
-      ? (f.web_download_path || f.relay_path)
-      : (f.relay_path || f.web_download_path);
-    if (!path || path.indexOf("/download?") !== 0) return null;
-    return "/api/download" + path.slice("/download".length) +
-      "&n=" + encodeURIComponent(name);
-  }
   function rowHTML(f, label, tag, tagMuted, best) {
     var size = fmtSize(f.filesize);
     var name = fileName(card._title, f.ext);
-    var href = downloadHref(f, name);
-    if (!href) return "";
+    // Downloads go through the resolver relay (via our proxy): the relay
+    // fetches the exact format with yt-dlp (web_download_path), which is
+    // what gated CDNs like TikTok need — a plain fetch from a datacenter
+    // gets refused. Falls back to the plain relay, then the direct link.
+    var href = f.url;
+    var path = f.web_download_path || f.web_relay_path || f.relay_path;
+    if (path) {
+      href = "/api/download" + path.slice("/download".length) + "&n=" + encodeURIComponent(name);
+    }
     return '<div class="q-row' + (best ? " best" : "") + '">' +
       '<span class="q-label">' + esc(label) + '</span>' +
-      '<span class="q-tag' + (tagMuted ? " muted" : "") + '">' + esc(tag) + '</span>' +
+      '<span class="q-tag' + (tagMuted ? " muted" : "") + '">' + esc(tag + (dims(f) ? " \u00b7 " + dims(f) : "") + (f.ext ? " \u00b7 " + String(f.ext).toUpperCase() : "")) + '</span>' +
       (best ? '<span class="q-tag">Best</span>' : "") +
       '<span class="q-size">' + esc(size) + '</span>' +
       '<a class="q-dl" href="' + esc(href) + '">Download</a>' +
@@ -309,15 +310,12 @@
     function bestPerHeight(list) {
       var byH = {};
       list.forEach(function (f) {
-        var h = f.height || 0;
-        if (!h) return;
-        var k = stdHeight(h);
+        if (!f.height) return;
+        var k = qBucket(f);
         var cur = byH[k];
-        var signed = !!(f.web_download_path || f.relay_path);
-        var curSigned = cur && !!(cur.web_download_path || cur.relay_path);
-        if (!cur || (signed && !curSigned) || (signed === !!curSigned && ((f.ext === "mp4" && cur.ext !== "mp4") || ((f.filesize || 0) > (cur.filesize || 0) && f.ext === cur.ext)))) byH[k] = f;
+        if (!cur || (f.ext === "mp4" && cur.ext !== "mp4") || ((f.filesize || 0) > (cur.filesize || 0) && f.ext === cur.ext)) byH[k] = f;
       });
-      return Object.keys(byH).map(Number).sort(function (a, b) { return b - a; }).filter(function (k, i, a) { return k >= 360 || (i === 0 && a[0] < 360); }).map(function (k) { return byH[k]; });
+      return Object.keys(byH).map(Number).sort(function (a, b) { return b - a; }).map(function (k) { return byH[k]; });
     }
 
     var rows = "";
@@ -327,27 +325,26 @@
     var best = d.best;
     if (best && best.url) {
       var bname = fileName(d.title, best.ext);
-      var bhref = downloadHref(best, bname);
-      var blabel = (best.height ? qLabel(best.height) : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "") + ((!best.acodec || best.acodec === "none") ? " · no sound" : "");
-      if (bhref) html += '<div style="margin-top:22px"><a class="btn btn-apk" style="width:100%;justify-content:center" href="' + esc(bhref) + '">Download Best — ' + esc(blabel) + '</a></div>';
+      var bhref = best.url;
+      var bpath = best.web_download_path || best.web_relay_path || best.relay_path;
+      if (bpath) {
+        bhref = "/api/download" + bpath.slice("/download".length) + "&n=" + encodeURIComponent(bname);
+      }
+      var blabel = (best.height ? qLabel(best) + (dims(best) ? " (" + dims(best) + ")" : "") : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "");
+      html += '<div style="margin-top:22px"><a class="btn btn-apk" style="width:100%;justify-content:center" href="' + esc(bhref) + '">Download Best — ' + esc(blabel) + '</a></div>';
     }
     bestPerHeight(prog).forEach(function (f) {
-      rows += rowHTML(f, qLabel(f.height), "with sound", false, f.format_id === bestId);
+      rows += rowHTML(f, qLabel(f), "with sound", false, f.format_id === bestId);
     });
     if (!prog.length) {
       bestPerHeight(vidOnly).forEach(function (f) {
-        rows += rowHTML(f, qLabel(f.height), "video only", true, false);
+        rows += rowHTML(f, qLabel(f), "video only", true, false);
       });
       if (vidOnly.length) rows += '<p style="color:var(--ink-dim);font-size:.9rem;margin-top:4px">These are picture-only files. For sound mixed in, use the Alpha Pulse app — it joins the sound for you.</p>';
     }
     var audio = d.audio || audOnly.sort(function (a, b) { return (b.abr || 0) - (a.abr || 0); })[0];
     if (audio) {
-      // Honest label: say MP3 only when the file really is MP3, else name
-      // the real format (M4A, Opus, ...). The resolver returns a true MP3
-      // once its audio conversion lands; until then we do not claim it.
-      var aext = String(audio.ext || "").toLowerCase();
-      var atag = aext === "mp3" ? "MP3" : (aext ? aext.toUpperCase() + " audio" : "Audio");
-      rows += rowHTML(audio, "Audio", atag + (audio.abr ? " · " + Math.round(audio.abr) + " kbps" : ""), false, false);
+      rows += rowHTML(audio, "Audio", "audio as-is, not MP3" + (audio.abr ? " · " + Math.round(audio.abr) + " kbps" : ""), false, false);
     }
     if (!rows) {
       rows = '<div class="dl-error">No downloadable file was found for this link. It may be private, or the platform may be asking to sign in. Try the Alpha Pulse app — it tries more ways in.</div>';
@@ -358,11 +355,8 @@
   }
 
   function showError(msg) {
-    card.innerHTML = '<div class="dl-error">' + esc(msg) + "</div>" +
-      '<div style="margin-top:16px"><button class="btn btn-apk" type="button" id="dl-retry">Try again</button></div>';
+    card.innerHTML = '<div class="dl-error">' + esc(msg) + "</div>";
     resultBox.hidden = false;
-    var retry = document.getElementById("dl-retry");
-    if (retry) retry.addEventListener("click", function () { form.requestSubmit(); });
   }
 
   // The file takes a few seconds to fetch before the browser starts
@@ -392,13 +386,10 @@
     go.textContent = "Reading…";
     resultBox.hidden = false;
     card.innerHTML = '<div class="dl-loading"><span class="spin"></span> Reading the video…</div>';
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 30000);
     fetch("/api/resolve", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url: url }),
-      signal: ctrl.signal,
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (o) {
@@ -408,15 +399,10 @@
         }
         render(o.d);
       })
-      .catch(function (err) {
-        if (err && err.name === "AbortError") {
-          showError("The video took too long to read — the reader may be busy. Wait a moment and try again.");
-        } else {
-          showError("The downloader could not be reached. Check your connection and try again.");
-        }
+      .catch(function () {
+        showError("The downloader could not be reached. Check your connection and try again.");
       })
       .finally(function () {
-        clearTimeout(timer);
         go.disabled = false;
         go.textContent = "Get video";
       });
