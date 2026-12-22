@@ -241,18 +241,43 @@
     return h;
   }
 
-  function qLabel(h) { if (!h) return ""; var s = stdHeight(h); var n = {2160: "4K", 1440: "QHD", 1080: "Full HD", 720: "HD", 480: "SD"}; return n[s] ? n[s] + " · " + s + "p" : s + "p"; } function needsRelay(f) { return !!f.merged || (f.format_id || "").indexOf("+") !== -1 || f.format_id === "mp3" || /\.m3u8($|\?)/i.test(f.url || "") || /\.mpd($|\?)/i.test(f.url || ""); } function rowHTML(f, label, tag, tagMuted, best) {
+  function qLabel(h) { if (!h) return ""; var s = stdHeight(h); var n = {2160: "4K", 1440: "QHD", 1080: "Full HD", 720: "HD", 480: "SD"}; return n[s] ? n[s] + " · " + s + "p" : s + "p"; }
+  // Some CDNs serve the file inline, so a direct link opens/plays in the
+  // browser instead of downloading (fbcdn 1080p/480p; TikTok CDN too).
+  // A cross-origin "download" attribute cannot fix that — only the
+  // resolver relay can, by streaming with Content-Disposition: attachment.
+  function inlineCDN(url) {
+    var host = "";
+    try { host = new URL(url).hostname.toLowerCase(); } catch (e) { return false; }
+    return /(^|\.)fbcdn\.net$/.test(host) || /(^|\.)cdninstagram\.com$/.test(host) ||
+      host.indexOf("tiktokcdn") !== -1;
+  }
+  function needsFetch(f) {
+    // The link is not the finished file: resolver must fetch/merge/convert.
+    return !!f.merged || (f.format_id || "").indexOf("+") !== -1 ||
+      f.format_id === "mp3" || /\.m3u8($|\?)/i.test(f.url || "") ||
+      /\.mpd($|\?)/i.test(f.url || "");
+  }
+  function needsRelay(f) { return needsFetch(f) || inlineCDN(f.url); }
+  function downloadHref(f, name) {
+    // Direct CDN first for a real single file that downloads as-is: the
+    // bytes ride the platform's own CDN, not our relay (speed). Anything
+    // else goes through the signed relay; a format that needs the relay
+    // but has no signed path gets NO row — never label a raw CDN link
+    // "Download" when it would only open in the browser.
+    if (!needsRelay(f)) return f.url;
+    var path = needsFetch(f)
+      ? (f.web_download_path || f.relay_path)
+      : (f.relay_path || f.web_download_path);
+    if (!path || path.indexOf("/download?") !== 0) return null;
+    return "/api/download" + path.slice("/download".length) +
+      "&n=" + encodeURIComponent(name);
+  }
+  function rowHTML(f, label, tag, tagMuted, best) {
     var size = fmtSize(f.filesize);
     var name = fileName(card._title, f.ext);
-    // Direct CDN first for every real single file: the bytes ride the
-    // platform's own CDN, not our relay. Only merged files, the MP3
-    // conversion and playlists (m3u8/mpd) use the resolver relay —
-    // their link is not the finished file. Falls back to the relay.
-    var href = f.url;
-    var path = f.web_download_path || f.relay_path;
-    if (path && needsRelay(f)) {
-      href = "/api/download" + path.slice("/download".length) + "&n=" + encodeURIComponent(name);
-    }
+    var href = downloadHref(f, name);
+    if (!href) return "";
     return '<div class="q-row' + (best ? " best" : "") + '">' +
       '<span class="q-label">' + esc(label) + '</span>' +
       '<span class="q-tag' + (tagMuted ? " muted" : "") + '">' + esc(tag) + '</span>' +
@@ -288,7 +313,9 @@
         if (!h) return;
         var k = stdHeight(h);
         var cur = byH[k];
-        if (!cur || (f.ext === "mp4" && cur.ext !== "mp4") || ((f.filesize || 0) > (cur.filesize || 0) && f.ext === cur.ext)) byH[k] = f;
+        var signed = !!(f.web_download_path || f.relay_path);
+        var curSigned = cur && !!(cur.web_download_path || cur.relay_path);
+        if (!cur || (signed && !curSigned) || (signed === !!curSigned && ((f.ext === "mp4" && cur.ext !== "mp4") || ((f.filesize || 0) > (cur.filesize || 0) && f.ext === cur.ext)))) byH[k] = f;
       });
       return Object.keys(byH).map(Number).sort(function (a, b) { return b - a; }).filter(function (k, i, a) { return k >= 360 || (i === 0 && a[0] < 360); }).map(function (k) { return byH[k]; });
     }
@@ -300,13 +327,9 @@
     var best = d.best;
     if (best && best.url) {
       var bname = fileName(d.title, best.ext);
-      var bhref = best.url;
-      var bpath = best.web_download_path || best.relay_path;
-      if (bpath && needsRelay(best)) {
-        bhref = "/api/download" + bpath.slice("/download".length) + "&n=" + encodeURIComponent(bname);
-      }
+      var bhref = downloadHref(best, bname);
       var blabel = (best.height ? qLabel(best.height) : "Best") + (best.filesize ? " · " + fmtSize(best.filesize) : "") + ((!best.acodec || best.acodec === "none") ? " · no sound" : "");
-      html += '<div style="margin-top:22px"><a class="btn btn-apk" style="width:100%;justify-content:center" href="' + esc(bhref) + '">Download Best — ' + esc(blabel) + '</a></div>';
+      if (bhref) html += '<div style="margin-top:22px"><a class="btn btn-apk" style="width:100%;justify-content:center" href="' + esc(bhref) + '">Download Best — ' + esc(blabel) + '</a></div>';
     }
     bestPerHeight(prog).forEach(function (f) {
       rows += rowHTML(f, qLabel(f.height), "with sound", false, f.format_id === bestId);
