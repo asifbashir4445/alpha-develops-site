@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're invited to Sath — Alpha Develops</title>
+<meta name="description" content="Open your Sath invite in the app, or join the Sath internal test on Google Play.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alpha Develops">
+<meta property="og:title" content="You're invited to Sath">
+<meta property="og:description" content="Private, end-to-end encrypted messaging by Alpha Develops. Open this invite in the Sath app.">
+<meta property="og:url" content="https://alphadevelops.vercel.app/invite">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="/alpha-pulse-icon.png">
+<style>
+:root{--bg:#05070f;--bg2:#090d1d;--ink:#eef2ff;--dim:#a7b0cc;--faint:#6d7794;--glass:rgba(255,255,255,.055);--stroke:rgba(255,255,255,.12);--brand:#22e584;--brand2:#69f0ae;--deep:#0f9d58}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1000px 620px at 80% -10%,#0a2a1a 0%,transparent 60%),radial-gradient(800px 560px at 8% 24%,#0b3b26 0%,transparent 55%),linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);color:var(--ink);line-height:1.65;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 20px 44px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.logo{font-weight:800;letter-spacing:.02em;text-decoration:none}.logo span{color:var(--brand)}
+.top a.home{color:var(--dim);text-decoration:none;font-size:.92rem}.top a.home:hover{color:var(--ink)}
+.card{width:100%;max-width:560px;background:var(--glass);border:1px solid var(--stroke);border-radius:22px;padding:42px 36px;text-align:center;box-shadow:0 30px 60px -18px rgba(0,0,0,.65);backdrop-filter:blur(14px)}
+.mark{width:76px;height:76px;margin:0 auto 22px;border-radius:22px;display:grid;place-items:center;font-size:2.1rem;font-weight:800;color:#04120a;background:linear-gradient(140deg,var(--brand2),var(--brand) 55%,var(--deep));box-shadow:0 16px 36px -10px rgba(34,229,132,.55)}
+.eyebrow{color:var(--brand);font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.15;margin-bottom:12px}
+.lead{color:var(--dim);margin-bottom:8px}.lead strong{color:var(--ink)}
+.code{display:none;margin:20px auto 4px;padding:10px 16px;border:1px dashed rgba(34,229,132,.45);border-radius:12px;background:rgba(34,229,132,.07);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;word-break:break-all}
+.code small{display:block;font-family:inherit;color:var(--faint);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.actions{display:grid;gap:12px;margin-top:28px}
+.btn{display:block;padding:15px 20px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;width:100%}
+.btn-primary{background:linear-gradient(140deg,var(--brand2),var(--brand) 55%,var(--deep));color:#04120a}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-ghost{background:transparent;border-color:var(--stroke);color:var(--ink)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.status{min-height:1.5em;margin-top:16px;color:var(--dim);font-size:.92rem}
+.note{margin-top:22px;color:var(--faint);font-size:.88rem}
+.foot{margin-top:34px;color:var(--faint);font-size:.85rem;text-align:center}
+.foot a{color:var(--dim)}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:3px}
+@media(max-width:480px){.card{padding:34px 22px}.top{margin-bottom:34px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">Alpha <span>Develops</span></a>
+  <a class="home" href="/">alphadevelops.vercel.app</a>
+</header>
+<main class="card">
+  <div class="mark" aria-hidden="true">S</div>
+  <p class="eyebrow">Sath invite</p>
+  <h1 id="heading">You're invited to Sath</h1>
+  <p class="lead" id="lead">Private, end-to-end encrypted messaging by Alpha Develops. Open this invite in the Sath app to connect.</p>
+  <div class="code" id="codeBox"><small>Invite code</small><span id="codeText"></span></div>
+  <div class="actions">
+    <a class="btn btn-primary" id="openApp" href="#">Open in the Sath app</a>
+    <a class="btn btn-ghost" id="getApp" href="https://play.google.com/apps/internaltest/4701585766957071194" rel="noopener">Get Sath on Google Play (internal test)</a>
+    <button class="btn btn-ghost" id="copyLink" type="button">Copy invite link</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <p class="note">Don't have Sath yet? Join the internal test on Google Play, install the app, then open this invite link again so your invite is applied.</p>
+</main>
+<footer class="foot">Sath by <a href="/">Alpha Develops</a> · <a href="https://asifbashir4445.github.io/sath-privacy-policy/">Privacy policy</a></footer>
+<script>
+(function () {
+  var PLAY_INTERNAL = "https://play.google.com/apps/internaltest/4701585766957071194";
+  var PACKAGE = "com.alphadevelops.sath";
+  var params = new URLSearchParams(window.location.search);
+  var segments = window.location.pathname.split("/").filter(Boolean);
+  var code = "";
+  if (segments[0] === "invite" && segments.length > 1) {
+    code = segments.slice(1).join("/");
+    try { code = decodeURIComponent(code); } catch (e) { /* keep raw code */ }
+  }
+  if (!code) code = params.get("code") || "";
+  var username = (params.get("u") || "").replace(/^@/, "");
+
+  if (username) {
+    document.getElementById("heading").textContent = "@" + username + " invited you to Sath";
+    document.getElementById("lead").textContent = "Open this invite in the Sath app to connect with @" + username + " on private, end-to-end encrypted messaging by Alpha Develops.";
+  }
+  if (code) {
+    document.getElementById("codeBox").style.display = "block";
+    document.getElementById("codeText").textContent = code;
+  }
+
+  var path = "invite" + (code ? "/" + encodeURIComponent(code) : "");
+  var query = username ? "?u=" + encodeURIComponent(username) : "";
+  var deepLink = "sath://" + path + query;
+  var intentLink = "intent://" + path + query +
+    "#Intent;scheme=sath;package=" + PACKAGE +
+    ";S.browser_fallback_url=" + encodeURIComponent(PLAY_INTERNAL) + ";end";
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var openApp = document.getElementById("openApp");
+  var status = document.getElementById("status");
+  openApp.href = isAndroid ? intentLink : deepLink;
+
+  function openInApp() {
+    status.textContent = "Opening Sath… if nothing happens, use the Google Play button below.";
+    window.location.href = isAndroid ? intentLink : deepLink;
+  }
+  openApp.addEventListener("click", function (event) {
+    event.preventDefault();
+    openInApp();
+  });
+
+  document.getElementById("copyLink").addEventListener("click", function () {
+    var link = window.location.href;
+    function done() { status.textContent = "Invite link copied."; }
+    function fallback() { status.textContent = "Copy this link: " + link; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  // On Android, try the app straight away; Chrome falls back to the
+  // Play internal-testing page when Sath is not installed.
+  if (isAndroid && code) {
+    window.setTimeout(openInApp, 600);
+  }
+})();
+</script>
+</body>
+</html>
